@@ -1,0 +1,16 @@
+{
+  "profile_id": "candidate_demo_001",
+  "target_roles": [
+    "Nurse"
+  ],
+  "skills": [
+    "Cooking"
+  ],
+  "cv_version": "cv_v1",
+  "preferences": {
+    "work_modes": [
+      "On-site"
+    ],
+    "minimum_match_score": 99
+  }
+}

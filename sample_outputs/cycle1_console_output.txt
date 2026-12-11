@@ -1,0 +1,8 @@
+Model: OFFLINE scripted stand-in (not Gemini).
+Reviewed 5 jobs; saved 5 decisions; queued 2 new pending actions; skipped 3; errors 0; status=completed.
+Model calls: 5; model time: 0.0006s; memory used: True
+  DEMO-002 save_for_review   score=100   Junior AI Engineer
+  DEMO-004 skip_vacancy      score=100   Machine Learning Intern
+  DEMO-006 skip_vacancy      score=100   Sales Associate
+  DEMO-001 investigate_gaps  score=75    Junior Data Analyst
+  DEMO-003 skip_vacancy      score=67    SQL Developer
