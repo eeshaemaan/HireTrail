@@ -1,0 +1,1 @@
+"""HireTrail application package."""

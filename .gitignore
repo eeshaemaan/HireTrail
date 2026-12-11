@@ -1,0 +1,28 @@
+# Python virtual environment
+.venv/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local databases (the real one). Evidence copies are kept on purpose.
+*.db
+*.sqlite
+*.sqlite3
+!sample_outputs/*.db
+
+# Test and coverage output
+.pytest_cache/
+.coverage
+htmlcov/
+output/
+
+# Editor and operating system files
+.vscode/
+.DS_Store
+Thumbs.db

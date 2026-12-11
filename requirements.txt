@@ -1,0 +1,4 @@
+# Tested with Python 3.14.8 (3.11+ should work).
+google-genai==2.33.0
+python-dotenv==1.2.4
+pypdf

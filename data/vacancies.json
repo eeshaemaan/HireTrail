@@ -1,0 +1,57 @@
+[
+  {
+    "job_id": "DEMO-001",
+    "company": "Example Analytics",
+    "role": "Junior Data Analyst",
+    "required_skills": ["Python", "SQL", "Pandas", "Power BI"],
+    "work_mode": "Hybrid",
+    "deadline": "2026-12-15",
+    "description": "Analyze business data and prepare reports.",
+    "source": "local_demo",
+    "source_url": null
+  },
+  {
+    "job_id": "DEMO-002",
+    "company": "Example AI Labs",
+    "role": "Junior AI Engineer",
+    "required_skills": ["Python", "Machine Learning", "scikit-learn"],
+    "work_mode": "Remote",
+    "deadline": "2026-12-10",
+    "description": "Build and evaluate machine learning prototypes.",
+    "source": "local_demo",
+    "source_url": null
+  },
+  {
+    "job_id": "DEMO-003",
+    "company": "Example Data Systems",
+    "role": "SQL Developer",
+    "required_skills": ["SQL", "Python", "Database Design"],
+    "work_mode": "On-site",
+    "deadline": "2026-12-20",
+    "description": "Write SQL queries and maintain reporting databases.",
+    "source": "local_demo",
+    "source_url": null
+  },
+  {
+    "job_id": "DEMO-004",
+    "company": "Example Research",
+    "role": "Machine Learning Intern",
+    "required_skills": ["Python", "Machine Learning", "NumPy"],
+    "work_mode": "Remote",
+    "deadline": "2026-12-12",
+    "description": "Assist with experiments and model evaluation.",
+    "source": "local_demo",
+    "source_url": null
+  },
+  {
+    "job_id": "DEMO-005",
+    "company": "Example Business Intelligence",
+    "role": "BI Analyst",
+    "required_skills": ["SQL", "Power BI", "Excel", "Data Visualization"],
+    "work_mode": "Hybrid",
+    "deadline": "2026-12-18",
+    "description": "Create dashboards and communicate business insights.",
+    "source": "local_demo",
+    "source_url": null
+  }
+]
