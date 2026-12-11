@@ -6,8 +6,6 @@ LLM (Google Gemini) to decide the next step for each vacancy, validates the
 answer in Python, and queues the result as an action that **only the user can
 approve**. It never applies to jobs or contacts employers.
 
-Assignment: *Practical Agentic Systems with Persistent Memory* (individual).
-
 ## What it does in one recurring cycle
 
 1. Load saved preferences, active CV version and feedback from SQLite.
@@ -104,16 +102,3 @@ python hiretrail_ctl.py run-cycle --no-memory          # diagnostic only
 | `report.md`, `evaluation.md`, `demo_script.md` | Report, results, demo plan |
 | `sample_outputs/` | Saved databases and logs from real runs |
 
-## Safety boundaries
-
-- Actions need explicit approval; nothing is sent or submitted.
-- Job text, feedback and URLs are treated as untrusted data.
-- Secrets live only in `.env` (git-ignored).
-- Each profile's memory is isolated by `profile_id`.
-
-## AI assistance disclosure
-
-Parts of this project's code, tests and documentation were written with
-help from an AI assistant (Claude). The author reviewed and is responsible
-for the submitted work. External services: Google Gemini API, Arbeitnow job
-board API (public).
