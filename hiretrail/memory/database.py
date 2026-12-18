@@ -143,11 +143,54 @@ def initialize_db():
                 source_url TEXT NOT NULL,
                 location TEXT,
                 remote INTEGER,
+                work_mode TEXT,
                 required_skills_json TEXT NOT NULL,
                 description TEXT,
                 deadline TEXT,
                 retrieved_at TEXT NOT NULL,
                 UNIQUE (profile_id, external_job_id)
+            )
+        """)
+        external_job_columns = {
+            row[1] for row in connection.execute(
+                "PRAGMA table_info(external_jobs)"
+            ).fetchall()
+        }
+        if "work_mode" not in external_job_columns:
+            connection.execute(
+                "ALTER TABLE external_jobs ADD COLUMN work_mode TEXT"
+            )
+
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS episodic_embeddings (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                profile_id TEXT NOT NULL,
+                source_type TEXT NOT NULL
+                    CHECK (source_type IN
+                        ('feedback', 'decision', 'job_outcome')),
+                source_id TEXT NOT NULL,
+                job_id TEXT,
+                memory_text TEXT NOT NULL,
+                metadata_json TEXT NOT NULL,
+                embedding_json TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                UNIQUE (profile_id, source_type, source_id)
+            )
+        """)
+
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS cycle_telemetry (
+                profile_id TEXT NOT NULL,
+                run_id TEXT NOT NULL,
+                total_vacancies INTEGER NOT NULL,
+                kits_generated INTEGER NOT NULL,
+                avg_critic_score REAL NOT NULL,
+                reflection_revisions INTEGER NOT NULL,
+                semantic_recalls_triggered INTEGER NOT NULL,
+                estimated_tokens INTEGER NOT NULL,
+                latency_ms REAL NOT NULL,
+                created_at TEXT NOT NULL,
+                PRIMARY KEY (profile_id, run_id)
             )
         """)
 
@@ -169,6 +212,10 @@ def initialize_db():
         connection.execute("""
             CREATE INDEX IF NOT EXISTS idx_external_jobs_profile
             ON external_jobs(profile_id, retrieved_at)
+        """)
+        connection.execute("""
+            CREATE INDEX IF NOT EXISTS idx_episodic_embeddings_profile_source
+            ON episodic_embeddings(profile_id, source_type)
         """)
 
 
@@ -691,6 +738,10 @@ def save_external_job(profile_id, job):
     if remote_value is not None:
         remote_value = int(remote_value)
 
+    work_mode = job.get("work_mode")
+    if work_mode is not None and not isinstance(work_mode, str):
+        raise ValueError("Work mode must be text or None.")
+
     retrieved_at = job.get("retrieved_at")
 
     if not isinstance(retrieved_at, str) or not retrieved_at.strip():
@@ -708,12 +759,13 @@ def save_external_job(profile_id, job):
                 source_url,
                 location,
                 remote,
+                work_mode,
                 required_skills_json,
                 description,
                 deadline,
                 retrieved_at
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 profile_id,
@@ -724,6 +776,7 @@ def save_external_job(profile_id, job):
                 source_url,
                 job.get("location"),
                 remote_value,
+                work_mode,
                 json.dumps(skills, ensure_ascii=False),
                 job.get("description"),
                 job.get("deadline"),
@@ -756,6 +809,7 @@ def get_external_jobs(profile_id, limit=50):
                 source_url,
                 location,
                 remote,
+                work_mode,
                 required_skills_json,
                 description,
                 deadline,
@@ -772,7 +826,7 @@ def get_external_jobs(profile_id, limit=50):
 
     for row in rows:
         try:
-            skills = json.loads(row[7])
+            skills = json.loads(row[8])
         except (TypeError, json.JSONDecodeError):
             skills = []
 
@@ -784,10 +838,11 @@ def get_external_jobs(profile_id, limit=50):
             "source_url": row[4],
             "location": row[5],
             "remote": None if row[6] is None else bool(row[6]),
+            "work_mode": row[7],
             "required_skills": skills,
-            "description": row[8],
-            "deadline": row[9],
-            "retrieved_at": row[10],
+            "description": row[9],
+            "deadline": row[10],
+            "retrieved_at": row[11],
         })
 
     return jobs

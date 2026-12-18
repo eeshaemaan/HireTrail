@@ -104,11 +104,34 @@ CREATE TABLE external_jobs (
                 source_url TEXT NOT NULL,
                 location TEXT,
                 remote INTEGER,
+                work_mode TEXT,
                 required_skills_json TEXT NOT NULL,
                 description TEXT,
                 deadline TEXT,
                 retrieved_at TEXT NOT NULL,
                 UNIQUE (profile_id, external_job_id)
+            );
+
+CREATE TABLE application_kits (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                profile_id TEXT NOT NULL,
+                run_id TEXT NOT NULL,
+                job_id TEXT NOT NULL,
+                gap_analysis_json TEXT NOT NULL,
+                tailored_bullets_json TEXT NOT NULL,
+                cover_letter TEXT NOT NULL,
+                interview_prep_json TEXT NOT NULL,
+                critic_score REAL NOT NULL,
+                critic_verdict TEXT NOT NULL
+                    CHECK (critic_verdict IN ('passed', 'flagged')),
+                revision_count INTEGER NOT NULL DEFAULT 0,
+                critic_notes_json TEXT NOT NULL,
+                exported_path TEXT,
+                recruiter_dm TEXT NOT NULL DEFAULT '',
+                cold_email TEXT NOT NULL DEFAULT '',
+                application_status TEXT NOT NULL DEFAULT 'pending',
+                created_at TEXT NOT NULL,
+                UNIQUE(profile_id, run_id, job_id)
             );
 
 CREATE TABLE pending_actions (
@@ -165,3 +188,36 @@ CREATE UNIQUE INDEX ux_open_action
                 ON pending_actions (profile_id, job_id, action_type)
                 WHERE status IN ('pending', 'approved')
             ;
+
+CREATE TABLE episodic_embeddings (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                profile_id TEXT NOT NULL,
+                source_type TEXT NOT NULL
+                    CHECK (source_type IN
+                        ('feedback', 'decision', 'job_outcome')),
+                source_id TEXT NOT NULL,
+                job_id TEXT,
+                memory_text TEXT NOT NULL,
+                metadata_json TEXT NOT NULL,
+                embedding_json TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                UNIQUE (profile_id, source_type, source_id)
+            );
+
+CREATE INDEX idx_episodic_embeddings_profile_source
+                ON episodic_embeddings(profile_id, source_type)
+            ;
+
+CREATE TABLE cycle_telemetry (
+                profile_id TEXT NOT NULL,
+                run_id TEXT NOT NULL,
+                total_vacancies INTEGER NOT NULL,
+                kits_generated INTEGER NOT NULL,
+                avg_critic_score REAL NOT NULL,
+                reflection_revisions INTEGER NOT NULL,
+                semantic_recalls_triggered INTEGER NOT NULL,
+                estimated_tokens INTEGER NOT NULL,
+                latency_ms REAL NOT NULL,
+                created_at TEXT NOT NULL,
+                PRIMARY KEY (profile_id, run_id)
+            );
