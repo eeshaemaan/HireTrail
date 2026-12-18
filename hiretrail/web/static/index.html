@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7EFE7">
+  <title>HireTrail — Your next chapter starts here</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="HireTrail home"><span class="brand-mark">H</span> hiretrail<span class="brand-dot">.</span></a>
+    <span class="privacy-note"><span class="live-dot"></span> Your search, thoughtfully supported</span>
+  </header>
+
+  <main class="flow">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A LITTLE HELP FOR YOUR NEXT BIG THING</p>
+        <h1>Your next role is<br><span>closer than you think.</span></h1>
+        <p class="lede">Share your resume, tell us what feels right, and let your four friendly career helpers prepare thoughtful application kits.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="sparkle sparkle-one">✦</span><span class="sparkle sparkle-two">✧</span>
+        <div class="hero-orbit"><span class="orbit-dot"></span><span class="orbit-dot"></span><span class="orbit-dot"></span></div>
+        <div class="hero-robot">
+          <svg viewBox="0 0 160 160" role="presentation">
+            <path d="M80 10v17" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="80" cy="10" r="7" fill="#C29E75"/>
+            <rect x="28" y="37" width="104" height="82" rx="31" fill="#543349"/>
+            <rect x="38" y="48" width="84" height="59" rx="23" fill="#FFF9F2"/>
+            <circle cx="63" cy="75" r="7" fill="#432544"/><circle cx="97" cy="75" r="7" fill="#432544"/>
+            <path d="M65 91q15 14 30 0" fill="none" stroke="#C29E75" stroke-width="5" stroke-linecap="round"/>
+            <rect x="17" y="64" width="12" height="31" rx="6" fill="#C29E75"/>
+            <rect x="131" y="64" width="12" height="31" rx="6" fill="#C29E75"/>
+            <path d="M52 119v16m56-16v16" stroke="#543349" stroke-width="10" stroke-linecap="round"/>
+            <rect x="51" y="130" width="19" height="8" rx="4" fill="#C29E75"/>
+            <rect x="90" y="130" width="19" height="8" rx="4" fill="#C29E75"/>
+          </svg>
+          <span class="hero-heart">♡</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="step-card" id="step-resume">
+      <div class="step-heading"><span class="step-number">01</span><div><p class="eyebrow">FIRST THINGS FIRST</p><h2>Upload your resume</h2></div></div>
+      <p class="section-copy">A PDF, Markdown, or text file works beautifully. Your resume is used to find evidence for your application materials.</p>
+      <form id="upload-form">
+        <label class="drop-zone" id="drop-zone" for="cv-file">
+          <input id="cv-file" type="file" accept=".pdf,.md,.txt" required>
+          <span class="upload-icon">↑</span><strong>Drop your resume here</strong>
+          <span>or <u>browse files</u> · PDF, MD or TXT · up to 10 MB</span>
+          <span id="selected-file" class="selected-file"></span>
+        </label>
+        <button class="button button-outline" id="upload-button" type="submit">Read my resume <span>↗</span></button>
+      </form>
+      <div class="upload-result hidden" id="upload-result" role="status"></div>
+      <div class="success-pill hidden" id="resume-summary"></div>
+    </section>
+
+    <section class="step-card" id="step-preferences">
+      <div class="step-heading"><span class="step-number">02</span><div><p class="eyebrow">MAKE IT YOURS</p><h2>Your job preferences</h2></div></div>
+      <p class="section-copy">A few little details help us look in the right places.</p>
+      <form id="preferences-form" class="preferences-form">
+        <label class="field"><span>Desired roles <small>Separate a few with commas</small></span><input id="target-roles" type="text" placeholder="Data Scientist, AI Engineer" required></label>
+        <fieldset class="field work-style"><legend>Work style</legend>
+          <label><input type="checkbox" name="work-mode" value="remote"><span>Remote</span></label>
+          <label><input type="checkbox" name="work-mode" value="hybrid"><span>Hybrid</span></label>
+          <label><input type="checkbox" name="work-mode" value="onsite"><span>On-site</span></label>
+        </fieldset>
+        <label class="field"><span>Location or region <small>Remote roles are welcome too</small></span><input id="job-location" type="text" placeholder="e.g. Lahore, Pakistan"></label>
+        <button class="button button-primary" type="submit" id="launch-button">Launch My 4 AI Agents <span>✦</span></button>
+      </form>
+    </section>
+
+    <section class="step-card agent-section hidden" id="step-agents" aria-live="polite">
+      <div class="step-heading"><span class="step-number">03</span><div><p class="eyebrow">YOUR LITTLE CAREER CREW</p><h2>Four helpers, one thoughtful search</h2></div></div>
+      <p class="section-copy">They work through each step together. You stay in charge of every application.</p>
+      <div class="robot-stage" id="robot-stage">
+        <article class="robot-card robot-scout" data-agent="0">
+          <div class="speech-bubble">Scanning official job boards for fresh roles...</div>
+          <svg viewBox="0 0 120 125" role="img" aria-label="Scout robot">
+            <path d="M60 8v14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="8" r="5" fill="currentColor"/>
+            <rect x="21" y="26" width="78" height="65" rx="24" fill="currentColor"/><rect x="29" y="34" width="62" height="48" rx="18" fill="#FFF9F2"/>
+            <circle cx="48" cy="54" r="5" fill="#432544"/><circle cx="72" cy="54" r="5" fill="#432544"/><path d="M49 68q11 10 22 0" fill="none" stroke="#C29E75" stroke-width="4" stroke-linecap="round"/>
+            <rect x="12" y="48" width="9" height="23" rx="4" fill="currentColor"/><rect x="99" y="48" width="9" height="23" rx="4" fill="currentColor"/>
+            <path d="M42 91v16m36-16v16" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><rect x="34" y="104" width="17" height="7" rx="3" fill="currentColor"/><rect x="69" y="104" width="17" height="7" rx="3" fill="currentColor"/>
+          </svg>
+          <h3>Scout</h3><span>Finding fresh roles</span>
+        </article>
+        <article class="robot-card robot-matcher" data-agent="1">
+          <div class="speech-bubble">Checking ATS keywords &amp; matching your CV projects...</div>
+          <svg viewBox="0 0 120 125" role="img" aria-label="Matcher robot">
+            <path d="M60 8v14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M55 8q5-10 10 0" fill="currentColor"/>
+            <rect x="21" y="26" width="78" height="65" rx="24" fill="currentColor"/><rect x="29" y="34" width="62" height="48" rx="18" fill="#FFF9F2"/>
+            <circle cx="48" cy="54" r="5" fill="#432544"/><circle cx="72" cy="54" r="5" fill="#432544"/><path d="M49 68q11 10 22 0" fill="none" stroke="#7C566E" stroke-width="4" stroke-linecap="round"/>
+            <path d="M12 52h9m-9 10h9m78-10h9m-9 10h9" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+            <path d="M42 91v16m36-16v16" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><rect x="34" y="104" width="17" height="7" rx="3" fill="currentColor"/><rect x="69" y="104" width="17" height="7" rx="3" fill="currentColor"/>
+          </svg>
+          <h3>Matcher</h3><span>Connecting the dots</span>
+        </article>
+        <article class="robot-card robot-writer" data-agent="2">
+          <div class="speech-bubble">Crafting tailored resume bullets, cover letter &amp; recruiter DM...</div>
+          <svg viewBox="0 0 120 125" role="img" aria-label="Writer robot">
+            <path d="M60 8v14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="m55 8 5-7 5 7" fill="currentColor"/>
+            <rect x="21" y="26" width="78" height="65" rx="24" fill="currentColor"/><rect x="29" y="34" width="62" height="48" rx="18" fill="#FFF9F2"/>
+            <circle cx="48" cy="54" r="5" fill="#432544"/><circle cx="72" cy="54" r="5" fill="#432544"/><path d="M49 68q11 10 22 0" fill="none" stroke="#543349" stroke-width="4" stroke-linecap="round"/>
+            <path d="m14 50 7 6-7 6m92-12-7 6 7 6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M42 91v16m36-16v16" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><rect x="34" y="104" width="17" height="7" rx="3" fill="currentColor"/><rect x="69" y="104" width="17" height="7" rx="3" fill="currentColor"/>
+          </svg>
+          <h3>Writer</h3><span>Making your story shine</span>
+        </article>
+        <article class="robot-card robot-reviewer" data-agent="3">
+          <div class="speech-bubble">Fact-checking claims so everything stays true to your CV...</div>
+          <svg viewBox="0 0 120 125" role="img" aria-label="Reviewer robot">
+            <path d="M60 8v14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="8" r="5" fill="currentColor"/>
+            <rect x="21" y="26" width="78" height="65" rx="24" fill="currentColor"/><rect x="29" y="34" width="62" height="48" rx="18" fill="#FFF9F2"/>
+            <path d="M42 54q6-8 12 0m12 0q6-8 12 0" fill="none" stroke="#432544" stroke-width="4" stroke-linecap="round"/><path d="M49 68q11 10 22 0" fill="none" stroke="#432544" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="15" cy="60" r="7" fill="currentColor"/><circle cx="105" cy="60" r="7" fill="currentColor"/>
+            <path d="M42 91v16m36-16v16" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><rect x="34" y="104" width="17" height="7" rx="3" fill="currentColor"/><rect x="69" y="104" width="17" height="7" rx="3" fill="currentColor"/>
+          </svg>
+          <h3>Reviewer</h3><span>Keeping it honest</span>
+        </article>
+      </div>
+      <p class="stage-status" id="stage-status">Your crew is getting ready...</p>
+    </section>
+
+    <section class="kits-section hidden" id="step-kits">
+      <div class="kits-heading"><div><p class="eyebrow">MADE WITH CARE, READY FOR YOU</p><h2>Your Application Kits Are Ready!</h2><p class="section-copy">✨ Kits Ready — Waiting for Your Approval</p></div><span class="kit-count" id="kit-count">0 kits</span></div>
+      <div class="kit-grid" id="kit-grid"></div>
+      <div id="kits-empty" class="empty-state hidden">No application kits were created this time. Try widening your roles or preferences.</div>
+    </section>
+
+    <footer class="page-footer"><span>HireTrail · Made to support your next step</span><span>Nothing is sent or submitted without you.</span></footer>
+  </main>
+
+  <div class="inspector-buttons">
+    <button class="inspector-button" data-drawer="traces">Behind the Scenes <span>(Agent Traces)</span></button>
+    <button class="inspector-button" data-drawer="memory">System Memory <span>&amp; Logs</span></button>
+  </div>
+  <div class="drawer-backdrop hidden" id="drawer-backdrop"></div>
+  <aside class="inspector-drawer" id="inspector-drawer" aria-label="Developer inspector" aria-hidden="true">
+    <header class="drawer-header"><div><p class="eyebrow">A PEEK BEHIND THE CURTAIN</p><h2 id="drawer-title">Agent Traces</h2></div><button class="close-drawer" id="close-drawer" aria-label="Close">×</button></header>
+    <div id="drawer-content" class="drawer-content"></div>
+  </aside>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+</body>
+</html>
