@@ -13,6 +13,10 @@ Examples
   python hiretrail_ctl.py approve 3 --note "Looks good"
   python hiretrail_ctl.py execute
   python hiretrail_ctl.py logs
+  python hiretrail_ctl.py recall --query "remote Python data roles"
+  python hiretrail_ctl.py eval
+  python hiretrail_ctl.py mcp-serve
+  python hiretrail_ctl.py serve --host 127.0.0.1 --port 8000
 """
 
 import argparse
@@ -293,6 +297,79 @@ def cmd_traces(args):
     return 0
 
 
+def cmd_recall(args):
+    from hiretrail.memory.semantic_memory import recall_similar_episodes
+
+    pid, _ = _setup()
+    episodes = recall_similar_episodes(
+        pid,
+        args.query,
+        top_k=args.top_k,
+    )
+    if not episodes:
+        print("No similar episodes found.")
+        return 0
+    for episode in episodes:
+        print(
+            f"{episode['similarity_score']:.3f} | "
+            f"{episode['source_type']} | job={episode['job_id'] or '-'} | "
+            f"{episode['memory_text']}"
+        )
+    return 0
+
+
+def cmd_eval(args):
+    from hiretrail.eval.judge import generate_eval_summary
+
+    pid, _ = _setup()
+    report = generate_eval_summary(pid)
+    print(f"=== Evaluation & telemetry for {pid} ===")
+    for key, value in report["totals"].items():
+        print(f"{key.replace('_', ' ').title():<30} {value}")
+    faithfulness = report["faithfulness"]
+    print("\n--- Application kit faithfulness ---")
+    print(f"Kits evaluated                 {faithfulness['kits_evaluated']}")
+    print(
+        "Average faithfulness score    "
+        f"{faithfulness['avg_faithfulness_score']:.3f}"
+    )
+    print(
+        "Average grounded claim ratio  "
+        f"{faithfulness['avg_grounded_claim_ratio']:.3f}"
+    )
+    safety = faithfulness["safety_passed"]
+    print(f"Safety passed                  {safety if safety is not None else 'n/a'}")
+    for kit in faithfulness["kits"]:
+        print(
+            f"  Kit #{kit['kit_id']} {kit['job_id']}: "
+            f"faithfulness={kit['faithfulness_score']:.3f}, "
+            f"grounded={kit['grounded_claim_ratio']:.3f}, "
+            f"safety={kit['safety_passed']}"
+        )
+    return 0
+
+
+def cmd_mcp_serve(args):
+    from hiretrail.mcp_server import serve_stdio
+
+    pid, _ = _setup()
+    serve_stdio(profile_id=pid)
+    return 0
+
+
+def cmd_serve(args):
+    import uvicorn
+
+    _setup()
+    uvicorn.run(
+        "hiretrail.web.app:app",
+        host=args.host,
+        port=args.port,
+        reload=False,
+    )
+    return 0
+
+
 def build_parser():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -350,6 +427,19 @@ def build_parser():
     p.add_argument("--run-id")
     p.add_argument("--job-id")
     p.set_defaults(func=cmd_traces)
+
+    p = sub.add_parser("recall")
+    p.add_argument("--query", required=True)
+    p.add_argument("--top-k", type=int, default=3)
+    p.set_defaults(func=cmd_recall)
+
+    sub.add_parser("eval").set_defaults(func=cmd_eval)
+    sub.add_parser("mcp-serve").set_defaults(func=cmd_mcp_serve)
+
+    p = sub.add_parser("serve")
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=8000)
+    p.set_defaults(func=cmd_serve)
 
     return parser
 
