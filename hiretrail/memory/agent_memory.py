@@ -8,7 +8,11 @@ from hiretrail.config import (
     FEEDBACK_TYPES,
     normalize_feedback_type,
 )
-from hiretrail.memory.database import atomic_transaction, connect_db
+from hiretrail.memory.database import (
+    atomic_transaction,
+    connect_db,
+    initialize_db,
+)
 
 
 ALLOWED_CYCLE_STATUSES = {
@@ -155,6 +159,9 @@ def initialize_agent_memory():
                 revision_count INTEGER NOT NULL DEFAULT 0,
                 critic_notes_json TEXT NOT NULL,
                 exported_path TEXT,
+                recruiter_dm TEXT NOT NULL DEFAULT '',
+                cold_email TEXT NOT NULL DEFAULT '',
+                application_status TEXT NOT NULL DEFAULT 'pending',
                 created_at TEXT NOT NULL,
                 UNIQUE(profile_id, run_id, job_id)
             )
@@ -185,6 +192,21 @@ def initialize_agent_memory():
             CREATE INDEX IF NOT EXISTS idx_agent_traces_profile_run_job
             ON agent_traces(profile_id, run_id, job_id, id)
         """)
+        kit_columns = {
+            row[1] for row in connection.execute(
+                "PRAGMA table_info(application_kits)"
+            ).fetchall()
+        }
+        for column, declaration in (
+            ("recruiter_dm", "TEXT NOT NULL DEFAULT ''"),
+            ("cold_email", "TEXT NOT NULL DEFAULT ''"),
+            ("application_status", "TEXT NOT NULL DEFAULT 'pending'"),
+        ):
+            if column not in kit_columns:
+                connection.execute(
+                    f"ALTER TABLE application_kits ADD COLUMN "
+                    f"{column} {declaration}"
+                )
 
         # Database-level duplicate guard: at most one open (pending or
         # approved) action per candidate, vacancy and action type.
@@ -386,8 +408,35 @@ def update_preferences(
     return get_preferences(profile_id)
 
 
+def get_preference_history(profile_id, limit=50):
+    """Return recent preference changes for one profile."""
+    profile_id = _required_text(profile_id, "Profile ID")
+    if not isinstance(limit, int) or isinstance(limit, bool) or limit < 1:
+        raise ValueError("Limit must be a positive integer.")
+    with connect_db() as connection:
+        rows = connection.execute("""
+            SELECT id, old_values_json, new_values_json,
+                   change_reason, changed_at
+            FROM preference_history
+            WHERE profile_id = ?
+            ORDER BY id DESC
+            LIMIT ?
+        """, (profile_id, limit)).fetchall()
+    return [
+        {
+            "id": row[0],
+            "old_values": json.loads(row[1]) if row[1] else None,
+            "new_values": json.loads(row[2]),
+            "change_reason": row[3],
+            "changed_at": row[4],
+        }
+        for row in rows
+    ]
+
+
 def record_feedback(profile_id, job_id, feedback_type, feedback_text):
     """Persist candidate feedback about a particular job."""
+    initialize_db()
     profile_id = _required_text(profile_id, "Profile ID")
     job_id = _required_text(job_id, "Job ID")
     feedback_type = normalize_feedback_type(
@@ -412,7 +461,52 @@ def record_feedback(profile_id, job_id, feedback_type, feedback_text):
             _now(),
         ))
 
-        return cursor.lastrowid
+        feedback_id = cursor.lastrowid
+
+    with connect_db() as connection:
+        decision_row = connection.execute("""
+            SELECT decision, reason, evidence_used_json
+            FROM agent_decisions
+            WHERE profile_id = ? AND job_id = ?
+            ORDER BY id DESC
+            LIMIT 1
+        """, (profile_id, job_id)).fetchone()
+        external_row = connection.execute("""
+            SELECT company, role, description
+            FROM external_jobs
+            WHERE profile_id = ? AND external_job_id = ?
+            LIMIT 1
+        """, (profile_id, job_id)).fetchone()
+
+    job_context = [job_id]
+    if decision_row:
+        job_context.extend([
+            decision_row[0],
+            decision_row[1],
+            *json.loads(decision_row[2]),
+        ])
+    if external_row:
+        job_context.extend(value or "" for value in external_row)
+
+    from hiretrail.memory.semantic_memory import store_episodic_memory
+
+    store_episodic_memory(
+        profile_id=profile_id,
+        source_type="feedback",
+        source_id=str(feedback_id),
+        job_id=job_id,
+        memory_text=(
+            f"{feedback_type} feedback for "
+            f"{' '.join(str(item) for item in job_context)}: "
+            f"{feedback_text}"
+        ),
+        metadata={
+            "feedback_type": feedback_type,
+            "feedback_text": feedback_text,
+            "job_context": job_context,
+        },
+    )
+    return feedback_id
 
 
 def get_feedback(profile_id, job_id=None, limit=50):
@@ -606,7 +700,26 @@ def save_agent_decision(profile_id, run_id, job_id, decision_data):
             _now(),
         ))
 
-        return cursor.rowcount == 1
+        saved = cursor.rowcount == 1
+
+    if saved:
+        from hiretrail.memory.semantic_memory import store_episodic_memory
+
+        store_episodic_memory(
+            profile_id=profile_id,
+            source_type="decision",
+            source_id=f"{run_id}:{job_id}",
+            job_id=job_id,
+            memory_text=(
+                f"{decision} decision for job {job_id}: {reason}. "
+                f"Evidence: {'; '.join(evidence[:10])}"
+            ),
+            metadata={
+                "decision": decision,
+                "reason": reason,
+            },
+        )
+    return saved
 
 
 def create_pending_action(
@@ -848,6 +961,8 @@ def save_application_kit(
     critic_verdict,
     revision_count=0,
     critic_notes=None,
+    recruiter_dm="",
+    cold_email="",
 ):
     """Persist one final reviewed application kit per profile/run/job."""
     profile_id = _required_text(profile_id, "Profile ID")
@@ -855,6 +970,10 @@ def save_application_kit(
     job_id = _required_text(job_id, "Job ID")
     if not isinstance(cover_letter, str):
         raise ValueError("Cover letter must be text.")
+    if not isinstance(recruiter_dm, str) or len(recruiter_dm) >= 300:
+        raise ValueError("Recruiter DM must be under 300 characters.")
+    if not isinstance(cold_email, str):
+        raise ValueError("Cold email must be text.")
     if not isinstance(gap_analysis, dict):
         raise ValueError("Gap analysis must be a dictionary.")
     if not isinstance(tailored_bullets, list) or not all(
@@ -896,9 +1015,10 @@ def save_application_kit(
                 profile_id, run_id, job_id, gap_analysis_json,
                 tailored_bullets_json, cover_letter, interview_prep_json,
                 critic_score, critic_verdict, revision_count,
-                critic_notes_json, created_at
+                critic_notes_json, recruiter_dm, cold_email,
+                created_at
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """, (
             profile_id,
             run_id,
@@ -911,6 +1031,8 @@ def save_application_kit(
             critic_verdict,
             revision_count,
             json.dumps(critic_notes, ensure_ascii=False),
+            recruiter_dm.strip(),
+            cold_email.strip(),
             _now(),
         ))
         row = connection.execute("""
@@ -941,7 +1063,8 @@ def get_application_kits(profile_id, job_id=None, kit_id=None):
             SELECT id, profile_id, run_id, job_id, gap_analysis_json,
                    tailored_bullets_json, cover_letter, interview_prep_json,
                    critic_score, critic_verdict, revision_count,
-                   critic_notes_json, exported_path, created_at
+                   critic_notes_json, exported_path, created_at,
+                   recruiter_dm, cold_email, application_status
             FROM application_kits
             WHERE """ + " AND ".join(clauses) + """
             ORDER BY id DESC
@@ -964,9 +1087,31 @@ def get_application_kits(profile_id, job_id=None, kit_id=None):
             "critic_notes": json.loads(row[11]),
             "exported_path": row[12],
             "created_at": row[13],
+            "recruiter_dm": row[14],
+            "cold_email": row[15],
+            "application_status": row[16],
         }
         for row in rows
     ]
+
+
+def update_application_kit_status(profile_id, job_id, status):
+    """Update the latest application kit's user-controlled tracking status."""
+    profile_id = _required_text(profile_id, "Profile ID")
+    job_id = _required_text(job_id, "Job ID")
+    if status not in {"approved", "applied", "interview"}:
+        raise ValueError("Status must be approved, applied, or interview.")
+    with connect_db() as connection:
+        cursor = connection.execute("""
+            UPDATE application_kits
+            SET application_status = ?
+            WHERE id = (
+                SELECT id FROM application_kits
+                WHERE profile_id = ? AND job_id = ?
+                ORDER BY id DESC LIMIT 1
+            )
+        """, (status, profile_id, job_id))
+        return cursor.rowcount == 1
 
 
 def update_kit_export_path(kit_id, exported_path, profile_id):
