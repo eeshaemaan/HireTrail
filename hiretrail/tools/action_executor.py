@@ -34,18 +34,16 @@ def _safe_path_component(value):
     return cleaned or "unknown"
 
 
-def _export_application_kit(kit, profile_id, job_id, company, role):
-    output_root = Path(
-        os.environ.get("HIRETRAIL_OUTPUT_DIR") or OUTPUT_DIR
-    ).expanduser().resolve()
-    output_dir = output_root / "kits" / _safe_path_component(profile_id)
-    output_dir.mkdir(parents=True, exist_ok=True)
-    filename = f"{_safe_path_component(job_id)}_application_kit.md"
-    path = output_dir / filename
-
+def format_application_kit_markdown(kit, job_id, company, role):
+    """Render a persisted kit as Markdown without writing it to disk."""
+    job_id = _clean_text(job_id, "Unknown job", 200).replace("\n", " ")
+    company = _clean_text(company, "Unknown company", 200).replace("\n", " ")
+    role = _clean_text(role, "Unknown role", 200).replace("\n", " ")
     gaps = kit["gap_analysis"]
     matched_skills = gaps.get("matched_skills", [])
     skill_gaps = gaps.get("skill_gaps", [])
+    matched_keywords = gaps.get("matched_keywords", matched_skills)
+    missing_keywords = gaps.get("missing_keywords", skill_gaps)
     projects = gaps.get("matched_projects", [])
     project_lines = []
     for project in projects:
@@ -81,8 +79,11 @@ def _export_application_kit(kit, profile_id, job_id, company, role):
         f"- Role: {role}",
         "",
         "## Skill & Project Gap Analysis",
+        f"- ATS keyword match: {gaps.get('ats_score', 0)}%",
         f"- Matched skills: {', '.join(matched_skills) or 'None'}",
         f"- Skill gaps: {', '.join(skill_gaps) or 'None'}",
+        f"- Matched keywords: {', '.join(matched_keywords) or 'None'}",
+        f"- Missing keywords: {', '.join(missing_keywords) or 'None'}",
         "- Matched projects:",
         *project_lines,
         f"- Framing strategy: {gaps.get('framing_strategy', 'Not provided')}",
@@ -92,6 +93,12 @@ def _export_application_kit(kit, profile_id, job_id, company, role):
         "",
         "## Cover Letter",
         kit["cover_letter"],
+        "",
+        "## LinkedIn Recruiter Note",
+        _clean_text(kit.get("recruiter_dm"), "", 299),
+        "",
+        "## Cold Email",
+        _clean_text(kit.get("cold_email"), "", 3000),
         "",
         "## Interview Prep Questions",
         questions,
@@ -104,6 +111,20 @@ def _export_application_kit(kit, profile_id, job_id, company, role):
         notes,
         "",
     ])
+    return content
+
+
+def _export_application_kit(kit, profile_id, job_id, company, role):
+    output_root = Path(
+        os.environ.get("HIRETRAIL_OUTPUT_DIR") or OUTPUT_DIR
+    ).expanduser().resolve()
+    output_dir = output_root / "kits" / _safe_path_component(profile_id)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    filename = f"{_safe_path_component(job_id)}_application_kit.md"
+    path = output_dir / filename
+    content = format_application_kit_markdown(
+        kit, job_id, company, role
+    )
     path.write_text(content, encoding="utf-8")
     try:
         recorded_path = str(path.relative_to(ROOT_DIR))

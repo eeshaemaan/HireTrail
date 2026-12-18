@@ -131,3 +131,8 @@ def parse_and_register_cv(profile_id, file_path):
         projects=projects,
     )
     return {**result, "skills": skills, "projects": projects}
+
+
+def register_cv_from_file(profile_id, file_path):
+    """Compatibility-named entry point for parsing and registering a CV."""
+    return parse_and_register_cv(profile_id, file_path)
