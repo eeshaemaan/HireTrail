@@ -1,6 +1,7 @@
 import time
 import uuid
 from dataclasses import asdict
+from urllib.parse import quote
 
 from hiretrail.config import normalize_feedback_type
 from hiretrail.memory.agent_memory import (
@@ -28,7 +29,11 @@ from hiretrail.memory.cv_memory import (
 from hiretrail.memory.database import (
     initialize_db,
     log_execution,
-    get_external_jobs,
+)
+from hiretrail.memory.semantic_memory import recall_similar_episodes
+from hiretrail.eval.judge import (
+    estimate_tokens,
+    record_cycle_telemetry,
 )
 
 from hiretrail.tools.external_job_tool import retrieve_and_save_external_jobs
@@ -173,12 +178,21 @@ def _normalize_external_job(job):
         ),
         "location": job.get("location"),
         "remote": job.get("remote"),
+        "work_mode": job.get("work_mode"),
         "description": job.get("description", ""),
         "deadline": job.get("deadline"),
+        "linkedin_search_url": (
+            "https://www.linkedin.com/jobs/search/?keywords="
+            + quote(str(job.get("role", "")), safe="")
+        ),
+        "rozee_search_url": (
+            "https://www.rozee.pk/job/jsearch/q/"
+            + quote(str(job.get("role", "")), safe="")
+        ),
     }
 
 
-def _memory_context(profile_id, preferences, job_id=None):
+def _memory_context(profile_id, preferences, job_id=None, vacancy=None):
     """
     Load persistent preferences, relevant feedback, and active CV skills.
 
@@ -234,6 +248,28 @@ def _memory_context(profile_id, preferences, job_id=None):
             "in persistent CV memory."
         )
 
+    similar_past_feedback = []
+    if isinstance(vacancy, dict):
+        query_parts = [
+            vacancy.get("role", ""),
+            vacancy.get("company", ""),
+            vacancy.get("description", ""),
+            " ".join(
+                item for item in vacancy.get("required_skills", [])
+                if isinstance(item, str)
+            ) if isinstance(vacancy.get("required_skills", []), list) else "",
+        ]
+        query_text = " ".join(
+            item.strip() for item in query_parts
+            if isinstance(item, str) and item.strip()
+        )
+        if query_text:
+            similar_past_feedback = recall_similar_episodes(
+                profile_id,
+                query_text[:4000],
+                top_k=3,
+            )
+
     return {
         "target_roles": list(preferences["target_roles"]),
         "work_modes": list(preferences["work_modes"]),
@@ -243,6 +279,7 @@ def _memory_context(profile_id, preferences, job_id=None):
         "current_cv_skills": current_cv.get("skills", []),
         "cv_versions": cv_versions,
         "feedback": relevant_feedback,
+        "similar_past_feedback": similar_past_feedback,
     }
 
 
@@ -254,6 +291,17 @@ def _has_explicit_opt_out(memory_context):
         )
 
         if feedback_type in EXPLICIT_SKIP_FEEDBACK_TYPES:
+            return True
+
+    for episode in memory_context.get("similar_past_feedback", []):
+        metadata = episode.get("metadata", {})
+        if (
+            episode.get("source_type") == "feedback"
+            and isinstance(metadata, dict)
+            and normalize_feedback_type(
+                metadata.get("feedback_type", "")
+            ) == "rejection"
+        ):
             return True
 
     return False
@@ -489,6 +537,7 @@ def _stateless_context(profile):
         "current_cv_skills": list(profile["skills"]),
         "cv_versions": [],
         "feedback": [],
+        "similar_past_feedback": [],
     }
 
 
@@ -498,6 +547,7 @@ def run_review_cycle(
     decision_function=None,
     use_memory=True,
     profile_data=None,
+    job_location=None,
 ):
     """
     Run one persistent HireTrail review cycle.
@@ -535,6 +585,15 @@ def run_review_cycle(
         raise ValueError(
             "include_external must be True or False."
         )
+
+    cycle_started = time.perf_counter()
+    telemetry_counts = {
+        "kits_generated": 0,
+        "reflection_revisions": 0,
+        "semantic_recalls_triggered": 0,
+        "estimated_tokens": 0,
+    }
+    critic_scores = []
 
     offline_mode = decision_function is not None
     if decision_function is None:
@@ -613,11 +672,14 @@ def run_review_cycle(
 
         # Step 5: Optionally retrieve external vacancies.
         external_vacancies = []
+        external_fallback_used = False
 
         if include_external:
             retrieval = retrieve_and_save_external_jobs(
                 profile_id,
                 limit=max_jobs,
+                roles=active_profile.get("target_roles", []),
+                location=job_location,
             )
 
             if not retrieval.get("success"):
@@ -631,12 +693,10 @@ def run_review_cycle(
                     )
                 )
 
-            saved_jobs = get_external_jobs(
-                profile_id,
-                limit=max_jobs,
+            external_fallback_used = retrieval.get(
+                "fallback_used", False
             )
-
-            for saved_job in saved_jobs:
+            for saved_job in retrieval.get("jobs", []):
                 external_vacancies.append(
                     _normalize_external_job(saved_job)
                 )
@@ -701,7 +761,9 @@ def run_review_cycle(
             "skipped": 0,
             "errors": [],
             "results": [],
+            "external_fallback_used": external_fallback_used,
         }
+        telemetry_counts["total_vacancies"] = len(analyzed)
 
         log_execution(
             run_id=run_id,
@@ -735,6 +797,7 @@ def run_review_cycle(
                         profile_id,
                         preferences,
                         job_id=job_id,
+                        vacancy=job,
                     )
 
                     log_execution(
@@ -758,6 +821,9 @@ def run_review_cycle(
                 else:
                     job_memory_context = _stateless_context(profile)
 
+                if job_memory_context.get("similar_past_feedback"):
+                    telemetry_counts["semantic_recalls_triggered"] += 1
+
                 # The LLM makes a decision using the vacancy and memory.
                 scout = run_scout_agent(
                     run_id=run_id,
@@ -775,6 +841,12 @@ def run_review_cycle(
                     decision,
                     job_memory_context,
                 )
+
+                telemetry_counts["estimated_tokens"] += estimate_tokens({
+                    "vacancy": job,
+                    "memory_context": job_memory_context,
+                    "decision": decision,
+                })
 
                 decision = _enforce_current_preferences(
                     decision,
@@ -865,6 +937,7 @@ def run_review_cycle(
                             critic_feedback=critic_feedback,
                             iteration=iteration,
                             offline_mode=offline_mode,
+                            memory_context=job_memory_context,
                         )
                         pipeline.critic = run_critic_agent(
                             run_id,
@@ -901,6 +974,10 @@ def run_review_cycle(
                         "matched_skills": pipeline.gap_report.matched_skills,
                         "matched_projects": pipeline.gap_report.matched_projects,
                         "skill_gaps": pipeline.gap_report.missing_skills,
+                        "ats_score": pipeline.gap_report.ats_score,
+                        "matched_keywords": pipeline.gap_report.matched_keywords,
+                        "missing_keywords": pipeline.gap_report.missing_keywords,
+                        "cv_version": active_cv_version,
                         "framing_strategy": (
                             pipeline.gap_report.gap_mitigation_plan
                         ),
@@ -927,7 +1004,19 @@ def run_review_cycle(
                         ),
                         revision_count=pipeline.revision_count,
                         critic_notes=critic_notes,
+                        recruiter_dm=pipeline.draft.recruiter_dm,
+                        cold_email=pipeline.draft.cold_email,
                     )
+                    telemetry_counts["kits_generated"] += 1
+                    telemetry_counts["reflection_revisions"] += (
+                        pipeline.revision_count
+                    )
+                    critic_scores.append(pipeline.critic.score)
+                    telemetry_counts["estimated_tokens"] += estimate_tokens({
+                        "gap_report": asdict(pipeline.gap_report),
+                        "draft": asdict(pipeline.draft),
+                        "critic": asdict(pipeline.critic),
+                    })
 
                 action = None
 
@@ -1016,6 +1105,9 @@ def run_review_cycle(
                     ),
                     "decision": decision["decision"],
                     "reason": decision["reason"],
+                    "similar_past_feedback": job_memory_context.get(
+                        "similar_past_feedback", []
+                    ),
                     "pending_action": action,
                     "application_kit": (
                         {
@@ -1082,8 +1174,31 @@ def run_review_cycle(
             idempotency_key=f"{run_id}:finish",
         )
 
+        telemetry = {
+            "total_vacancies": telemetry_counts.get(
+                "total_vacancies", 0
+            ),
+            "kits_generated": telemetry_counts["kits_generated"],
+            "avg_critic_score": (
+                sum(critic_scores) / len(critic_scores)
+                if critic_scores else 0.0
+            ),
+            "reflection_revisions": telemetry_counts[
+                "reflection_revisions"
+            ],
+            "semantic_recalls_triggered": telemetry_counts[
+                "semantic_recalls_triggered"
+            ],
+            "estimated_tokens": telemetry_counts["estimated_tokens"],
+            "latency_ms": round(
+                (time.perf_counter() - cycle_started) * 1000, 3
+            ),
+        }
+        record_cycle_telemetry(profile_id, run_id, telemetry)
+
         results["model_calls"] = model_stats["calls"]
         results["model_seconds"] = round(model_stats["seconds"], 4)
+        results["telemetry"] = telemetry
         results["use_memory"] = use_memory
         results["status"] = cycle_status
         results["success"] = cycle_status != "failed"
