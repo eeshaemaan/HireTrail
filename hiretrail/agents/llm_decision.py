@@ -288,6 +288,24 @@ def build_trusted_evidence(profile, vacancy, memory_context=None):
             f"text={limit_untrusted_text(feedback_text, 1000)}"
         )
 
+    similar_episodes = memory_context.get("similar_past_feedback", [])
+    if not isinstance(similar_episodes, list):
+        raise ValueError("Similar episodic memory must be a list.")
+    for item in similar_episodes[:3]:
+        if not isinstance(item, dict):
+            raise ValueError("Each similar episode must be a dictionary.")
+        metadata = item.get("metadata", {})
+        if not isinstance(metadata, dict):
+            metadata = {}
+        trusted_evidence.append(
+            "similar_past_feedback: "
+            f"source_type={limit_untrusted_text(item.get('source_type', ''), 40)}; "
+            f"job_id={limit_untrusted_text(item.get('job_id') or '', 200)}; "
+            f"type={limit_untrusted_text(metadata.get('feedback_type', ''), 40)}; "
+            f"similarity={_safe_number_or_text(item.get('similarity_score'))}; "
+            f"text={limit_untrusted_text(item.get('memory_text', ''), 1000)}"
+        )
+
     return trusted_evidence
 
 

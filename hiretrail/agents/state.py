@@ -20,6 +20,9 @@ class GapReport:
     matched_projects: list[dict[str, Any]]
     gap_mitigation_plan: str
     raw_text_skills: list[str] = field(default_factory=list)
+    ats_score: int = 0
+    matched_keywords: list[str] = field(default_factory=list)
+    missing_keywords: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -28,6 +31,8 @@ class TailoredKitDraft:
     cover_letter: str
     interview_questions: list[str]
     grounded_sources: list[str]
+    recruiter_dm: str = ""
+    cold_email: str = ""
 
 
 @dataclass

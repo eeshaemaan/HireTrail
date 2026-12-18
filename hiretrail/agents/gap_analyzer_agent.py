@@ -34,6 +34,14 @@ def run_gap_analyzer_agent(
         for item in vacancy.get("required_skills", [])
         if isinstance(item, str) and item.strip()
     ]
+    unique_requirements = []
+    seen_requirements = set()
+    for requirement in requirements:
+        normalized = _normalize(requirement)
+        if normalized not in seen_requirements:
+            unique_requirements.append(requirement)
+            seen_requirements.add(normalized)
+    requirements = unique_requirements
     raw_text_skills = [
         item for item in requirements
         if _normalize(item) not in skill_index
@@ -115,6 +123,10 @@ def run_gap_analyzer_agent(
         matched_projects=matched_projects,
         gap_mitigation_plan=framing,
         raw_text_skills=raw_text_skills,
+        ats_score=round(len(matched) / len(requirements) * 100)
+        if requirements else 0,
+        matched_keywords=matched,
+        missing_keywords=missing,
     )
     log_agent_trace(
         run_id=run_id,
