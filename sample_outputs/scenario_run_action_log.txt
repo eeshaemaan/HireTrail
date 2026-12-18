@@ -1,105 +1,105 @@
-2026-12-11T19:30:17.622378+00:00 | agent_workflow | start_review_cycle | success | cycle_number=1; cv_skills=6; jobs_selected=5
-2026-12-11T19:30:17.627993+00:00 | memory | retrieve:DEMO-002 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
-2026-12-11T19:30:17.641150+00:00 | memory | write_decision:DEMO-002 | success | decision=save_for_review
-2026-12-11T19:30:17.670442+00:00 | llm_decision | decide:DEMO-002 | success | decision=save_for_review; action=review_vacancy
-2026-12-11T19:30:17.675664+00:00 | memory | retrieve:DEMO-004 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
-2026-12-11T19:30:17.689332+00:00 | memory | write_decision:DEMO-004 | success | decision=skip_vacancy
-2026-12-11T19:30:17.694907+00:00 | llm_decision | decide:DEMO-004 | success | decision=skip_vacancy; action=none
-2026-12-11T19:30:17.700664+00:00 | memory | retrieve:DEMO-006 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
-2026-12-11T19:30:17.712771+00:00 | memory | write_decision:DEMO-006 | success | decision=skip_vacancy
-2026-12-11T19:30:17.718625+00:00 | llm_decision | decide:DEMO-006 | success | decision=skip_vacancy; action=none
-2026-12-11T19:30:17.723695+00:00 | memory | retrieve:DEMO-001 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
-2026-12-11T19:30:17.736834+00:00 | memory | write_decision:DEMO-001 | success | decision=investigate_gaps
-2026-12-11T19:30:17.763785+00:00 | llm_decision | decide:DEMO-001 | success | decision=investigate_gaps; action=investigate_skill_gaps
-2026-12-11T19:30:17.769406+00:00 | memory | retrieve:DEMO-003 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
-2026-12-11T19:30:17.781030+00:00 | memory | write_decision:DEMO-003 | success | decision=skip_vacancy
-2026-12-11T19:30:17.785903+00:00 | llm_decision | decide:DEMO-003 | success | decision=skip_vacancy; action=none
-2026-12-11T19:30:17.792822+00:00 | agent_workflow | finish_review_cycle | completed | Reviewed 5 jobs; saved 5 decisions; queued 2 new pending actions; skipped 3; errors 0; status=completed.
-2026-12-11T19:30:18.032906+00:00 | agent_workflow | start_review_cycle | success | cycle_number=2; cv_skills=6; jobs_selected=5
-2026-12-11T19:30:18.040080+00:00 | memory | retrieve:DEMO-002 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
-2026-12-11T19:30:18.053783+00:00 | memory | write_decision:DEMO-002 | success | decision=save_for_review
-2026-12-11T19:30:18.086931+00:00 | llm_decision | decide:DEMO-002 | success | decision=save_for_review; action=review_vacancy
-2026-12-11T19:30:18.092349+00:00 | memory | retrieve:DEMO-004 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
-2026-12-11T19:30:18.103554+00:00 | memory | write_decision:DEMO-004 | success | decision=skip_vacancy
-2026-12-11T19:30:18.107515+00:00 | llm_decision | decide:DEMO-004 | success | decision=skip_vacancy; action=none
-2026-12-11T19:30:18.112138+00:00 | memory | retrieve:DEMO-006 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
-2026-12-11T19:30:18.125554+00:00 | memory | write_decision:DEMO-006 | success | decision=skip_vacancy
-2026-12-11T19:30:18.132115+00:00 | llm_decision | decide:DEMO-006 | success | decision=skip_vacancy; action=none
-2026-12-11T19:30:18.137516+00:00 | memory | retrieve:DEMO-001 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
-2026-12-11T19:30:18.153263+00:00 | memory | write_decision:DEMO-001 | success | decision=investigate_gaps
-2026-12-11T19:30:18.185050+00:00 | llm_decision | decide:DEMO-001 | success | decision=investigate_gaps; action=investigate_skill_gaps
-2026-12-11T19:30:18.192136+00:00 | memory | retrieve:DEMO-003 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
-2026-12-11T19:30:18.206698+00:00 | memory | write_decision:DEMO-003 | success | decision=skip_vacancy
-2026-12-11T19:30:18.212927+00:00 | llm_decision | decide:DEMO-003 | success | decision=skip_vacancy; action=none
-2026-12-11T19:30:18.221134+00:00 | agent_workflow | finish_review_cycle | completed | Reviewed 5 jobs; saved 5 decisions; queued 0 new pending actions; skipped 3; errors 0; status=completed.
-2026-12-11T19:30:18.633705+00:00 | agent_workflow | start_review_cycle | success | cycle_number=3; cv_skills=6; jobs_selected=5
-2026-12-11T19:30:18.638618+00:00 | memory | retrieve:DEMO-002 | success | feedback_items=1; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
-2026-12-11T19:30:18.650902+00:00 | memory | write_decision:DEMO-002 | success | decision=skip_vacancy
-2026-12-11T19:30:18.658158+00:00 | memory | supersede_actions:DEMO-002 | success | closed=1
-2026-12-11T19:30:18.661855+00:00 | llm_decision | decide:DEMO-002 | success | decision=skip_vacancy; action=none
-2026-12-11T19:30:18.667755+00:00 | memory | retrieve:DEMO-004 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
-2026-12-11T19:30:18.681250+00:00 | memory | write_decision:DEMO-004 | success | decision=skip_vacancy
-2026-12-11T19:30:18.687315+00:00 | llm_decision | decide:DEMO-004 | success | decision=skip_vacancy; action=none
-2026-12-11T19:30:18.692963+00:00 | memory | retrieve:DEMO-006 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
-2026-12-11T19:30:18.706809+00:00 | memory | write_decision:DEMO-006 | success | decision=skip_vacancy
-2026-12-11T19:30:18.712499+00:00 | llm_decision | decide:DEMO-006 | success | decision=skip_vacancy; action=none
-2026-12-11T19:30:18.720854+00:00 | memory | retrieve:DEMO-001 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
-2026-12-11T19:30:18.731997+00:00 | memory | write_decision:DEMO-001 | success | decision=investigate_gaps
-2026-12-11T19:30:18.757720+00:00 | llm_decision | decide:DEMO-001 | success | decision=investigate_gaps; action=investigate_skill_gaps
-2026-12-11T19:30:18.762707+00:00 | memory | retrieve:DEMO-003 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
-2026-12-11T19:30:18.773894+00:00 | memory | write_decision:DEMO-003 | success | decision=skip_vacancy
-2026-12-11T19:30:18.778672+00:00 | llm_decision | decide:DEMO-003 | success | decision=skip_vacancy; action=none
-2026-12-11T19:30:18.788009+00:00 | agent_workflow | finish_review_cycle | completed | Reviewed 5 jobs; saved 5 decisions; queued 0 new pending actions; skipped 4; errors 0; status=completed.
-2026-12-11T19:30:19.163220+00:00 | agent_workflow | start_review_cycle | success | cycle_number=4; cv_skills=7; jobs_selected=5
-2026-12-11T19:30:19.170219+00:00 | memory | retrieve:DEMO-001 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v2
-2026-12-11T19:30:19.181700+00:00 | memory | write_decision:DEMO-001 | success | decision=save_for_review
-2026-12-11T19:30:19.207197+00:00 | memory | supersede_actions:DEMO-001 | success | closed=1
-2026-12-11T19:30:19.215906+00:00 | llm_decision | decide:DEMO-001 | success | decision=save_for_review; action=review_vacancy
-2026-12-11T19:30:19.221521+00:00 | memory | retrieve:DEMO-002 | success | feedback_items=1; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v2
-2026-12-11T19:30:19.234969+00:00 | memory | write_decision:DEMO-002 | success | decision=skip_vacancy
-2026-12-11T19:30:19.240680+00:00 | llm_decision | decide:DEMO-002 | success | decision=skip_vacancy; action=none
-2026-12-11T19:30:19.246238+00:00 | memory | retrieve:DEMO-004 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v2
-2026-12-11T19:30:19.261737+00:00 | memory | write_decision:DEMO-004 | success | decision=skip_vacancy
-2026-12-11T19:30:19.267739+00:00 | llm_decision | decide:DEMO-004 | success | decision=skip_vacancy; action=none
-2026-12-11T19:30:19.274537+00:00 | memory | retrieve:DEMO-006 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v2
-2026-12-11T19:30:19.290624+00:00 | memory | write_decision:DEMO-006 | success | decision=skip_vacancy
-2026-12-11T19:30:19.298129+00:00 | llm_decision | decide:DEMO-006 | success | decision=skip_vacancy; action=none
-2026-12-11T19:30:19.306129+00:00 | memory | retrieve:DEMO-003 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v2
-2026-12-11T19:30:19.322531+00:00 | memory | write_decision:DEMO-003 | success | decision=skip_vacancy
-2026-12-11T19:30:19.329916+00:00 | llm_decision | decide:DEMO-003 | success | decision=skip_vacancy; action=none
-2026-12-11T19:30:19.338185+00:00 | agent_workflow | finish_review_cycle | completed | Reviewed 5 jobs; saved 5 decisions; queued 1 new pending actions; skipped 4; errors 0; status=completed.
-2026-12-11T19:30:19.711342+00:00 | agent_workflow | start_review_cycle | success | cycle_number=5; cv_skills=7; jobs_selected=5
-2026-12-11T19:30:19.718538+00:00 | memory | retrieve:DEMO-002 | success | feedback_items=1; target_roles=Junior AI Engineer; cv_version=cv_v2
-2026-12-11T19:30:19.735789+00:00 | memory | write_decision:DEMO-002 | success | decision=skip_vacancy
-2026-12-11T19:30:19.742439+00:00 | llm_decision | decide:DEMO-002 | success | decision=skip_vacancy; action=none
-2026-12-11T19:30:19.749972+00:00 | memory | retrieve:DEMO-001 | success | feedback_items=0; target_roles=Junior AI Engineer; cv_version=cv_v2
-2026-12-11T19:30:19.765356+00:00 | memory | write_decision:DEMO-001 | success | decision=skip_vacancy
-2026-12-11T19:30:19.775872+00:00 | memory | supersede_actions:DEMO-001 | success | closed=1
-2026-12-11T19:30:19.781473+00:00 | llm_decision | decide:DEMO-001 | success | decision=skip_vacancy; action=none
-2026-12-11T19:30:19.788819+00:00 | memory | retrieve:DEMO-004 | success | feedback_items=0; target_roles=Junior AI Engineer; cv_version=cv_v2
-2026-12-11T19:30:19.804477+00:00 | memory | write_decision:DEMO-004 | success | decision=skip_vacancy
-2026-12-11T19:30:19.809889+00:00 | llm_decision | decide:DEMO-004 | success | decision=skip_vacancy; action=none
-2026-12-11T19:30:19.816574+00:00 | memory | retrieve:DEMO-006 | success | feedback_items=0; target_roles=Junior AI Engineer; cv_version=cv_v2
-2026-12-11T19:30:19.831341+00:00 | memory | write_decision:DEMO-006 | success | decision=skip_vacancy
-2026-12-11T19:30:19.837323+00:00 | llm_decision | decide:DEMO-006 | success | decision=skip_vacancy; action=none
-2026-12-11T19:30:19.843710+00:00 | memory | retrieve:DEMO-003 | success | feedback_items=0; target_roles=Junior AI Engineer; cv_version=cv_v2
-2026-12-11T19:30:19.857012+00:00 | memory | write_decision:DEMO-003 | success | decision=skip_vacancy
-2026-12-11T19:30:19.862010+00:00 | llm_decision | decide:DEMO-003 | success | decision=skip_vacancy; action=none
-2026-12-11T19:30:19.870830+00:00 | agent_workflow | finish_review_cycle | completed | Reviewed 5 jobs; saved 5 decisions; queued 0 new pending actions; skipped 5; errors 0; status=completed.
-2026-12-11T19:30:19.972685+00:00 | agent_workflow | start_review_cycle | success | cycle_number=1; cv_skills=6; jobs_selected=5
-2026-12-11T19:30:19.979983+00:00 | memory | retrieve:DEMO-002 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_b1
-2026-12-11T19:30:19.997319+00:00 | memory | write_decision:DEMO-002 | success | decision=save_for_review
-2026-12-11T19:30:20.039302+00:00 | llm_decision | decide:DEMO-002 | success | decision=save_for_review; action=review_vacancy
-2026-12-11T19:30:20.048444+00:00 | memory | retrieve:DEMO-004 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_b1
-2026-12-11T19:30:20.065128+00:00 | memory | write_decision:DEMO-004 | success | decision=skip_vacancy
-2026-12-11T19:30:20.070536+00:00 | llm_decision | decide:DEMO-004 | success | decision=skip_vacancy; action=none
-2026-12-11T19:30:20.077692+00:00 | memory | retrieve:DEMO-006 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_b1
-2026-12-11T19:30:20.094153+00:00 | memory | write_decision:DEMO-006 | success | decision=skip_vacancy
-2026-12-11T19:30:20.099774+00:00 | llm_decision | decide:DEMO-006 | success | decision=skip_vacancy; action=none
-2026-12-11T19:30:20.105077+00:00 | memory | retrieve:DEMO-001 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_b1
-2026-12-11T19:30:20.120684+00:00 | memory | write_decision:DEMO-001 | success | decision=skip_vacancy
-2026-12-11T19:30:20.127083+00:00 | llm_decision | decide:DEMO-001 | success | decision=skip_vacancy; action=none
-2026-12-11T19:30:20.133541+00:00 | memory | retrieve:DEMO-003 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_b1
-2026-12-11T19:30:20.149667+00:00 | memory | write_decision:DEMO-003 | success | decision=skip_vacancy
-2026-12-11T19:30:20.156552+00:00 | llm_decision | decide:DEMO-003 | success | decision=skip_vacancy; action=none
-2026-12-11T19:30:20.168143+00:00 | agent_workflow | finish_review_cycle | completed | Reviewed 5 jobs; saved 5 decisions; queued 1 new pending actions; skipped 4; errors 0; status=completed.
+2026-12-12T14:53:53.552660+00:00 | agent_workflow | start_review_cycle | success | cycle_number=1; cv_skills=6; jobs_selected=5
+2026-12-12T14:53:53.578513+00:00 | memory | retrieve:DEMO-002 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
+2026-12-12T14:53:53.619249+00:00 | memory | write_decision:DEMO-002 | success | decision=save_for_review
+2026-12-12T14:53:53.684056+00:00 | llm_decision | decide:DEMO-002 | success | decision=save_for_review; action=review_vacancy
+2026-12-12T14:53:53.706505+00:00 | memory | retrieve:DEMO-004 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
+2026-12-12T14:53:53.753187+00:00 | memory | write_decision:DEMO-004 | success | decision=skip_vacancy
+2026-12-12T14:53:53.763584+00:00 | llm_decision | decide:DEMO-004 | success | decision=skip_vacancy; action=none
+2026-12-12T14:53:53.787395+00:00 | memory | retrieve:DEMO-006 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
+2026-12-12T14:53:53.836861+00:00 | memory | write_decision:DEMO-006 | success | decision=skip_vacancy
+2026-12-12T14:53:53.849227+00:00 | llm_decision | decide:DEMO-006 | success | decision=skip_vacancy; action=none
+2026-12-12T14:53:53.873203+00:00 | memory | retrieve:DEMO-001 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
+2026-12-12T14:53:53.919385+00:00 | memory | write_decision:DEMO-001 | success | decision=investigate_gaps
+2026-12-12T14:53:53.991199+00:00 | llm_decision | decide:DEMO-001 | success | decision=investigate_gaps; action=investigate_skill_gaps
+2026-12-12T14:53:54.015372+00:00 | memory | retrieve:DEMO-003 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
+2026-12-12T14:53:54.060426+00:00 | memory | write_decision:DEMO-003 | success | decision=skip_vacancy
+2026-12-12T14:53:54.069803+00:00 | llm_decision | decide:DEMO-003 | success | decision=skip_vacancy; action=none
+2026-12-12T14:53:54.085921+00:00 | agent_workflow | finish_review_cycle | completed | Reviewed 5 jobs; saved 5 decisions; queued 2 new pending actions; skipped 3; errors 0; status=completed.
+2026-12-12T14:53:54.817500+00:00 | agent_workflow | start_review_cycle | success | cycle_number=2; cv_skills=6; jobs_selected=5
+2026-12-12T14:53:54.845634+00:00 | memory | retrieve:DEMO-002 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
+2026-12-12T14:53:54.892813+00:00 | memory | write_decision:DEMO-002 | success | decision=save_for_review
+2026-12-12T14:53:54.955803+00:00 | llm_decision | decide:DEMO-002 | success | decision=save_for_review; action=review_vacancy
+2026-12-12T14:53:54.982425+00:00 | memory | retrieve:DEMO-004 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
+2026-12-12T14:53:55.028674+00:00 | memory | write_decision:DEMO-004 | success | decision=skip_vacancy
+2026-12-12T14:53:55.040093+00:00 | llm_decision | decide:DEMO-004 | success | decision=skip_vacancy; action=none
+2026-12-12T14:53:55.067958+00:00 | memory | retrieve:DEMO-006 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
+2026-12-12T14:53:55.110045+00:00 | memory | write_decision:DEMO-006 | success | decision=skip_vacancy
+2026-12-12T14:53:55.119617+00:00 | llm_decision | decide:DEMO-006 | success | decision=skip_vacancy; action=none
+2026-12-12T14:53:55.146232+00:00 | memory | retrieve:DEMO-001 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
+2026-12-12T14:53:55.193427+00:00 | memory | write_decision:DEMO-001 | success | decision=investigate_gaps
+2026-12-12T14:53:55.256602+00:00 | llm_decision | decide:DEMO-001 | success | decision=investigate_gaps; action=investigate_skill_gaps
+2026-12-12T14:53:55.282388+00:00 | memory | retrieve:DEMO-003 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
+2026-12-12T14:53:55.321947+00:00 | memory | write_decision:DEMO-003 | success | decision=skip_vacancy
+2026-12-12T14:53:55.332490+00:00 | llm_decision | decide:DEMO-003 | success | decision=skip_vacancy; action=none
+2026-12-12T14:53:55.347207+00:00 | agent_workflow | finish_review_cycle | completed | Reviewed 5 jobs; saved 5 decisions; queued 0 new pending actions; skipped 3; errors 0; status=completed.
+2026-12-12T14:53:56.532113+00:00 | agent_workflow | start_review_cycle | success | cycle_number=3; cv_skills=6; jobs_selected=5
+2026-12-12T14:53:56.558565+00:00 | memory | retrieve:DEMO-002 | success | feedback_items=1; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
+2026-12-12T14:53:56.598997+00:00 | memory | write_decision:DEMO-002 | success | decision=skip_vacancy
+2026-12-12T14:53:56.615615+00:00 | memory | supersede_actions:DEMO-002 | success | closed=1
+2026-12-12T14:53:56.626257+00:00 | llm_decision | decide:DEMO-002 | success | decision=skip_vacancy; action=none
+2026-12-12T14:53:56.650196+00:00 | memory | retrieve:DEMO-004 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
+2026-12-12T14:53:56.709317+00:00 | memory | write_decision:DEMO-004 | success | decision=skip_vacancy
+2026-12-12T14:53:56.720866+00:00 | llm_decision | decide:DEMO-004 | success | decision=skip_vacancy; action=none
+2026-12-12T14:53:56.760855+00:00 | memory | retrieve:DEMO-006 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
+2026-12-12T14:53:58.461016+00:00 | memory | write_decision:DEMO-006 | success | decision=skip_vacancy
+2026-12-12T14:53:58.483374+00:00 | llm_decision | decide:DEMO-006 | success | decision=skip_vacancy; action=none
+2026-12-12T14:53:58.518039+00:00 | memory | retrieve:DEMO-001 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
+2026-12-12T14:53:58.585803+00:00 | memory | write_decision:DEMO-001 | success | decision=investigate_gaps
+2026-12-12T14:53:58.643355+00:00 | llm_decision | decide:DEMO-001 | success | decision=investigate_gaps; action=investigate_skill_gaps
+2026-12-12T14:53:58.665034+00:00 | memory | retrieve:DEMO-003 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1
+2026-12-12T14:53:58.704563+00:00 | memory | write_decision:DEMO-003 | success | decision=skip_vacancy
+2026-12-12T14:53:58.712734+00:00 | llm_decision | decide:DEMO-003 | success | decision=skip_vacancy; action=none
+2026-12-12T14:53:58.724781+00:00 | agent_workflow | finish_review_cycle | completed | Reviewed 5 jobs; saved 5 decisions; queued 0 new pending actions; skipped 4; errors 0; status=completed.
+2026-12-12T14:53:59.476709+00:00 | agent_workflow | start_review_cycle | success | cycle_number=4; cv_skills=7; jobs_selected=5
+2026-12-12T14:53:59.497768+00:00 | memory | retrieve:DEMO-001 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v2
+2026-12-12T14:53:59.530508+00:00 | memory | write_decision:DEMO-001 | success | decision=save_for_review
+2026-12-12T14:53:59.569073+00:00 | memory | supersede_actions:DEMO-001 | success | closed=1
+2026-12-12T14:53:59.581955+00:00 | llm_decision | decide:DEMO-001 | success | decision=save_for_review; action=review_vacancy
+2026-12-12T14:53:59.600964+00:00 | memory | retrieve:DEMO-002 | success | feedback_items=1; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v2
+2026-12-12T14:53:59.633996+00:00 | memory | write_decision:DEMO-002 | success | decision=skip_vacancy
+2026-12-12T14:53:59.642069+00:00 | llm_decision | decide:DEMO-002 | success | decision=skip_vacancy; action=none
+2026-12-12T14:53:59.659715+00:00 | memory | retrieve:DEMO-004 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v2
+2026-12-12T14:53:59.687464+00:00 | memory | write_decision:DEMO-004 | success | decision=skip_vacancy
+2026-12-12T14:53:59.695579+00:00 | llm_decision | decide:DEMO-004 | success | decision=skip_vacancy; action=none
+2026-12-12T14:53:59.716391+00:00 | memory | retrieve:DEMO-006 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v2
+2026-12-12T14:53:59.749311+00:00 | memory | write_decision:DEMO-006 | success | decision=skip_vacancy
+2026-12-12T14:53:59.757426+00:00 | llm_decision | decide:DEMO-006 | success | decision=skip_vacancy; action=none
+2026-12-12T14:53:59.789661+00:00 | memory | retrieve:DEMO-003 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v2
+2026-12-12T14:53:59.822384+00:00 | memory | write_decision:DEMO-003 | success | decision=skip_vacancy
+2026-12-12T14:53:59.833022+00:00 | llm_decision | decide:DEMO-003 | success | decision=skip_vacancy; action=none
+2026-12-12T14:53:59.848720+00:00 | agent_workflow | finish_review_cycle | completed | Reviewed 5 jobs; saved 5 decisions; queued 1 new pending actions; skipped 4; errors 0; status=completed.
+2026-12-12T14:54:00.687771+00:00 | agent_workflow | start_review_cycle | success | cycle_number=5; cv_skills=7; jobs_selected=5
+2026-12-12T14:54:00.713162+00:00 | memory | retrieve:DEMO-002 | success | feedback_items=1; target_roles=Junior AI Engineer; cv_version=cv_v2
+2026-12-12T14:54:00.742127+00:00 | memory | write_decision:DEMO-002 | success | decision=skip_vacancy
+2026-12-12T14:54:00.749025+00:00 | llm_decision | decide:DEMO-002 | success | decision=skip_vacancy; action=none
+2026-12-12T14:54:00.769135+00:00 | memory | retrieve:DEMO-001 | success | feedback_items=0; target_roles=Junior AI Engineer; cv_version=cv_v2
+2026-12-12T14:54:00.810775+00:00 | memory | write_decision:DEMO-001 | success | decision=skip_vacancy
+2026-12-12T14:54:00.828994+00:00 | memory | supersede_actions:DEMO-001 | success | closed=1
+2026-12-12T14:54:00.836066+00:00 | llm_decision | decide:DEMO-001 | success | decision=skip_vacancy; action=none
+2026-12-12T14:54:00.868238+00:00 | memory | retrieve:DEMO-004 | success | feedback_items=0; target_roles=Junior AI Engineer; cv_version=cv_v2
+2026-12-12T14:54:00.910974+00:00 | memory | write_decision:DEMO-004 | success | decision=skip_vacancy
+2026-12-12T14:54:00.919902+00:00 | llm_decision | decide:DEMO-004 | success | decision=skip_vacancy; action=none
+2026-12-12T14:54:00.954470+00:00 | memory | retrieve:DEMO-006 | success | feedback_items=0; target_roles=Junior AI Engineer; cv_version=cv_v2
+2026-12-12T14:54:00.994569+00:00 | memory | write_decision:DEMO-006 | success | decision=skip_vacancy
+2026-12-12T14:54:01.004292+00:00 | llm_decision | decide:DEMO-006 | success | decision=skip_vacancy; action=none
+2026-12-12T14:54:01.036141+00:00 | memory | retrieve:DEMO-003 | success | feedback_items=0; target_roles=Junior AI Engineer; cv_version=cv_v2
+2026-12-12T14:54:01.075272+00:00 | memory | write_decision:DEMO-003 | success | decision=skip_vacancy
+2026-12-12T14:54:01.084711+00:00 | llm_decision | decide:DEMO-003 | success | decision=skip_vacancy; action=none
+2026-12-12T14:54:01.100173+00:00 | agent_workflow | finish_review_cycle | completed | Reviewed 5 jobs; saved 5 decisions; queued 0 new pending actions; skipped 5; errors 0; status=completed.
+2026-12-12T14:54:01.402827+00:00 | agent_workflow | start_review_cycle | success | cycle_number=1; cv_skills=6; jobs_selected=5
+2026-12-12T14:54:01.427121+00:00 | memory | retrieve:DEMO-002 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_b1
+2026-12-12T14:54:01.479262+00:00 | memory | write_decision:DEMO-002 | success | decision=save_for_review
+2026-12-12T14:54:01.547180+00:00 | llm_decision | decide:DEMO-002 | success | decision=save_for_review; action=review_vacancy
+2026-12-12T14:54:01.568892+00:00 | memory | retrieve:DEMO-004 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_b1
+2026-12-12T14:54:01.618221+00:00 | memory | write_decision:DEMO-004 | success | decision=skip_vacancy
+2026-12-12T14:54:01.630038+00:00 | llm_decision | decide:DEMO-004 | success | decision=skip_vacancy; action=none
+2026-12-12T14:54:01.655220+00:00 | memory | retrieve:DEMO-006 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_b1
+2026-12-12T14:54:01.698497+00:00 | memory | write_decision:DEMO-006 | success | decision=skip_vacancy
+2026-12-12T14:54:01.708488+00:00 | llm_decision | decide:DEMO-006 | success | decision=skip_vacancy; action=none
+2026-12-12T14:54:01.731307+00:00 | memory | retrieve:DEMO-001 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_b1
+2026-12-12T14:54:01.771056+00:00 | memory | write_decision:DEMO-001 | success | decision=skip_vacancy
+2026-12-12T14:54:01.781850+00:00 | llm_decision | decide:DEMO-001 | success | decision=skip_vacancy; action=none
+2026-12-12T14:54:01.806376+00:00 | memory | retrieve:DEMO-003 | success | feedback_items=0; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_b1
+2026-12-12T14:54:01.849165+00:00 | memory | write_decision:DEMO-003 | success | decision=skip_vacancy
+2026-12-12T14:54:01.860957+00:00 | llm_decision | decide:DEMO-003 | success | decision=skip_vacancy; action=none
+2026-12-12T14:54:01.875806+00:00 | agent_workflow | finish_review_cycle | completed | Reviewed 5 jobs; saved 5 decisions; queued 1 new pending actions; skipped 4; errors 0; status=completed.

@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generated_at": "2026-12-11T19:30:25.238396+00:00",
+    "generated_at": "2026-12-12T14:54:09.473133+00:00",
     "model": "OFFLINE scripted stand-in (offline_model.py), not Gemini",
     "scenarios_total": 12,
     "scenarios_passed": 12,
@@ -14,7 +14,7 @@
     "representative_run": {
       "model_calls": 5,
       "model_seconds": 0.0006,
-      "total_seconds": 0.345,
+      "total_seconds": 0.452,
       "log_rows": 17,
       "jobs_considered": 5
     }
@@ -31,7 +31,7 @@
       "passed": true,
       "skipped": false,
       "evidence": "agent_preferences, cv_versions, review_cycles, agent_decisions, pending_actions rows",
-      "seconds": 0.475
+      "seconds": 1.489
     },
     {
       "id": "S2",
@@ -44,7 +44,7 @@
       "passed": true,
       "skipped": false,
       "evidence": "decisions unchanged although the static file would give different answers",
-      "seconds": 0.43
+      "seconds": 1.231
     },
     {
       "id": "S3",
@@ -53,11 +53,11 @@
       "input": "Rejection feedback on DEMO-002, then cycle 3 in a new process",
       "saved_state": "DEMO-002 had a pending review_vacancy action",
       "expected": "DEMO-002 changes to skip_vacancy; old action closed as superseded; memory retrieval logged",
-      "observed": "DEMO-002 decision=skip_vacancy; open=[('DEMO-001', 'investigate_skill_gaps')]; old action note=[('Superseded by run 5cf89981-e5b0-49d1-8d22-c6d3522b8d9a: decision is now skip_vacancy.',)]; memory log=[('feedback_items=1; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1',)]",
+      "observed": "DEMO-002 decision=skip_vacancy; open=[('DEMO-001', 'investigate_skill_gaps')]; old action note=[('Superseded by run 99ed62c5-ef44-4b35-8a06-44ecf0724a30: decision is now skip_vacancy.',)]; memory log=[('feedback_items=1; target_roles=Data Analyst|Junior AI Engineer; cv_version=cv_v1',)]",
       "passed": true,
       "skipped": false,
       "evidence": "execution_logs 'memory retrieve' entry with feedback_items=1",
-      "seconds": 0.561
+      "seconds": 3.379
     },
     {
       "id": "S4",
@@ -70,7 +70,7 @@
       "passed": true,
       "skipped": false,
       "evidence": "cv_versions rows + decision evidence mentions cv_v2",
-      "seconds": 0.551
+      "seconds": 1.112
     },
     {
       "id": "S5",
@@ -83,7 +83,7 @@
       "passed": true,
       "skipped": false,
       "evidence": "preference_history row with old and new values",
-      "seconds": 0.531
+      "seconds": 1.264
     },
     {
       "id": "S6",
@@ -96,7 +96,7 @@
       "passed": true,
       "skipped": false,
       "evidence": "per-profile queries; resolve_pending_action(profile_id=...) returned False",
-      "seconds": 0.283
+      "seconds": 0.729
     },
     {
       "id": "S7",
@@ -109,7 +109,7 @@
       "passed": true,
       "skipped": false,
       "evidence": "execution_logs failed row: ValueError: Gemini referenced evidence that was not provided.",
-      "seconds": 0.26
+      "seconds": 0.533
     },
     {
       "id": "S8",
@@ -122,7 +122,7 @@
       "passed": true,
       "skipped": false,
       "evidence": "execution_logs (error row), external_jobs count=3, pending_actions unique per job/type",
-      "seconds": 0.793
+      "seconds": 1.366
     },
     {
       "id": "S9",
@@ -135,7 +135,7 @@
       "passed": true,
       "skipped": false,
       "evidence": "planted text only reached the model as a 'job_description:' data line; permissions are enforced in Python",
-      "seconds": 0.26
+      "seconds": 0.432
     },
     {
       "id": "S10",
@@ -148,7 +148,7 @@
       "passed": true,
       "skipped": false,
       "evidence": "unique index ux_open_action + save_evidence content hash",
-      "seconds": 0.786
+      "seconds": 1.116
     },
     {
       "id": "S11",
@@ -161,7 +161,7 @@
       "passed": true,
       "skipped": false,
       "evidence": "evidence table + action status transitions",
-      "seconds": 0.328
+      "seconds": 0.483
     },
     {
       "id": "S12",
@@ -170,11 +170,11 @@
       "input": "Normalized external-job fixture retrieved twice",
       "saved_state": "fresh database",
       "expected": "first call saves the listing; second call saves 0 and reports one duplicate",
-      "observed": "call 1: fetched=1, saved=1; call 2: {'success': True, 'run_id': 'ec6084f6-84f3-4365-9fd3-18372cb1e142', 'fetched': 1, 'saved': 0, 'duplicates': 1, 'jobs': [{'job_id': 'scenario:external-1', 'company': 'Scenario Co', 'role': 'Data Analyst', 'required_skills': ['Python'], 'source': 'scenario', 'source",
+      "observed": "call 1: fetched=1, saved=1; call 2: {'success': True, 'run_id': '81bad9dd-72a9-4cbb-b8c1-3ba83597ffd0', 'fetched': 1, 'saved': 0, 'duplicates': 1, 'fallback_used': False, 'jobs': [{'job_id': 'scenario:external-1', 'company': 'Scenario Co', 'role': 'Data Analyst', 'required_skills': ['Python'], 'sour",
       "passed": true,
       "skipped": false,
       "evidence": "execution_logs + external_jobs table",
-      "seconds": 0.055
+      "seconds": 0.069
     }
   ],
   "fact_checks": [
