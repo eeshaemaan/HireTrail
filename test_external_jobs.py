@@ -17,6 +17,7 @@ job = {
     "source_url": "https://example.com/jobs/test-001",
     "location": "Test Location",
     "remote": True,
+    "work_mode": "remote",
     "required_skills": ["Python", "SQL"],
     "description": "Synthetic test job.",
 }
@@ -26,6 +27,7 @@ assert save_external_job(pid, job) is False, "same job must be detected as dupli
 
 saved = get_external_jobs(pid)
 assert len(saved) == 1, saved
+assert saved[0]["work_mode"] == "remote", saved
 assert get_external_jobs("another_profile") == []
 
 bad = dict(job, job_id="BAD-1", source_url="ftp://example.com/x")

@@ -1,4 +1,4 @@
-"""Run all eight offline test files in separate processes."""
+"""Run all ten offline test files in separate processes."""
 
 import subprocess
 import sys
@@ -9,6 +9,8 @@ TESTS = [
     "test_llm_decision", "test_agent_memory", "test_agent_workflow",
     "test_action_executor",
     "test_multi_agent_reflection",
+    "test_semantic_mcp_eval",
+    "test_web_api",
 ]
 
 root = Path(__file__).resolve().parent
