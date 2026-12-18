@@ -9,7 +9,9 @@ approve**. It never applies to jobs or contacts employers.
 ## What it does in one recurring cycle
 
 1. Load saved preferences, active CV version and feedback from SQLite.
-2. Read vacancies (local demo file and, optionally, the Arbeitnow job API).
+2. Read and rank vacancies from The Muse, Himalayas, Arbeitnow, Jobicy, and
+   Remotive public JSON APIs; use bundled vacancies only when every API is
+   unavailable.
 3. Score skill match in Python (deterministic).
 4. For each eligible vacancy, the LLM picks `save_for_review`,
    `investigate_gaps` or `skip_vacancy` and cites evidence.
@@ -29,7 +31,8 @@ copy .env.example .env          # then put your own GEMINI_API_KEY in .env
 ```
 
 Tested with Python 3.14.8, `google-genai==2.33.0`, `python-dotenv==1.2.4`,
-and `pypdf`. The model name is configured by `HIRETRAIL_MODEL` (default
+`fastapi`, `uvicorn`, `python-multipart`, `httpx`, and `pypdf`. The model
+name is configured by `HIRETRAIL_MODEL` (default
 `gemini-3.5-flash-lite`) in `hiretrail/config.py`. The database
 (`hiretrail.db`) and tables are created automatically on first run; the
 schema is in `docs/schema.sql`.
@@ -37,26 +40,29 @@ schema is in `docs/schema.sql`.
 ## Quick start (no API key needed)
 
 ```
-python run_all_tests.py        # 8 offline test files
+python run_all_tests.py        # 10 offline test files
 python run_scenarios.py        # 12 scenarios + memory on/off comparison
 ```
 
 Both use temporary databases and never touch your real `hiretrail.db`.
 Outputs go to `evaluation_results/` and `sample_outputs/`.
 
-## Web interface (easiest way to use it)
+## Web dashboard
 
 ```
-python web_app.py
+python hiretrail_ctl.py serve --host 127.0.0.1 --port 8000
 ```
 
-Then open http://127.0.0.1:8000 in your browser. It runs only on your own
-computer. On the page you can: run a review (offline stand-in or Gemini,
-optionally with real jobs), see recommended actions with their reasons and
-evidence, approve or reject them, execute approved ones, give feedback on a
-job, change target roles, add a CV version, and see what the agent remembers
-and its activity log. It uses the same database as the command line.
-Use `set HIRETRAIL_DB=demo.db` (Windows) first for a separate demo database.
+Then open http://127.0.0.1:8000 in your browser. The guided dashboard is
+served by FastAPI and uses the same SQLite memory as the CLI. It includes
+resume upload, role/work-style/location preferences, a four-agent progress
+stage, ATS keyword advice, tailored application materials, job-status tracking,
+and discreet trace/memory inspectors. A missing Gemini key or failed live
+model request falls back to the deterministic offline stand-in. Search links
+for LinkedIn and Rozee open in your browser; HireTrail does not scrape those
+sites or submit applications/contact employers. Set optional `ADZUNA_APP_ID`
+and `ADZUNA_APP_KEY` environment values to include Adzuna's official API.
+Use `set HIRETRAIL_DB=demo.db` (Windows) first for a separate database.
 
 ## Using the assistant from the command line
 
@@ -76,6 +82,10 @@ python hiretrail_ctl.py execute                        # runs approved actions o
 python hiretrail_ctl.py logs
 python hiretrail_ctl.py kits
 python hiretrail_ctl.py traces
+python hiretrail_ctl.py recall --query "unpaid WordPress roles"
+python hiretrail_ctl.py eval
+python hiretrail_ctl.py mcp-serve                     # MCP JSON-RPC over stdio
+python hiretrail_ctl.py serve --host 127.0.0.1 --port 8000
 python hiretrail_ctl.py run-cycle --external           # also fetch real jobs
 python hiretrail_ctl.py run-cycle --no-memory          # diagnostic only
 ```
@@ -92,13 +102,15 @@ python hiretrail_ctl.py run-cycle --no-memory          # diagnostic only
 | `hiretrail/tools/cv_parser.py` | Extract and register PDF, Markdown, and text resumes |
 | `hiretrail/tools/external_jobs.py`, `external_job_tool.py` | Real job API tool |
 | `hiretrail/memory/` | SQLite schema, preferences, feedback, and versioned CV memory |
+| `hiretrail/memory/semantic_memory.py` | Profile-scoped episodic embeddings and semantic recall |
+| `hiretrail/mcp_server.py` | Standard-library MCP tools/resources over JSON-RPC stdio |
+| `hiretrail/eval/judge.py` | Cycle telemetry and application-kit faithfulness checks |
+| `hiretrail/web/` | FastAPI API and guided plum-and-champagne dashboard |
 | `hiretrail/tools/action_executor.py` | Executes approved actions once |
 | `output/kits/` | Markdown application kits exported after approval (git-ignored) |
 | `hiretrail/config.py` | Paths, environment values, and canonical constants |
-| `web_app.py`, `web/index.html` | Local web interface |
 | `hiretrail_ctl.py` | Non-interactive CLI |
 | `run_scenarios.py`, `run_all_tests.py`, `test_*.py` | Evaluation |
 | `docs/` | Proposal, memory lifecycle, schema |
 | `report.md`, `evaluation.md`, `demo_script.md` | Report, results, demo plan |
 | `sample_outputs/` | Saved databases and logs from real runs |
-
