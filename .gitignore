@@ -12,6 +12,8 @@ __pycache__/
 
 # Local databases (the real one). Evidence copies are kept on purpose.
 *.db
+*.db-wal
+*.db-shm
 *.sqlite
 *.sqlite3
 !sample_outputs/*.db

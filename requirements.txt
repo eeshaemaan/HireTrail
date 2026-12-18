@@ -2,3 +2,7 @@
 google-genai==2.33.0
 python-dotenv==1.2.4
 pypdf
+fastapi
+uvicorn
+python-multipart
+httpx
